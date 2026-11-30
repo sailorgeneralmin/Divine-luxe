@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Divine Luxe – Luxury Fashion & Home at Everyday Prices</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="divine-luxe.css">
+  <link rel="stylesheet" href="app.js">
+  <style>
+    :root {
+      --bg: #fffdf9;
+      --surface: #f6efe4;
+      --ink: #2a1a10;
+      --mute: #7a6a5a;
+      --line: #e8dcc8;
+      --brand: #5a3420;
+      --brand-ink: #fff;
+      --lemon: #d4af37;
+      --lemon-ink: #2a1a10;
+      --ok: #0a8f5b;
+      --r: 14px;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: light
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #17110d;
+        --surface: #241a14;
+        --ink: #f7efe3;
+        --mute: #b3a493;
+        --line: #3a2c22;
+        --brand: #b8863b;
+        --lemon-ink: #2a1a10;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #17110d;
+      --surface: #241a14;
+      --ink: #f7efe3;
+      --mute: #b3a493;
+      --line: #3a2c22;
+      --brand: #b8863b;
+      color-scheme: dark
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.45 "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 72px
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px
+    }
+
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(12px, 3vw, 32px)
+    }
+
+    .promo {
+      background: var(--lemon);
+      color: var(--lemon-ink);
+      text-align: center;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 12px
+    }
+
+    header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 60px
+    }
+
+    .logo {
+      font: italic 700 clamp(17px, 4.6vw, 26px)/1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.01em;
+      color: var(--brand);
+      margin-right: 4px;
+      white-space: nowrap
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-right: 4px
+    }
+
+    .motto {
+      display: none;
+      font: italic 400 11px/1 Georgia, "Times New Roman", serif;
+      color: var(--mute);
+      white-space: nowrap
+    }
+
+    @media(min-width:560px) {
+      .motto {
+        display: block
+      }
+    }
+
+    .search {
+      flex: 1;
+      display: flex;
+      min-width: 0
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      border: 2px solid var(--ink);
+      border-right: 0;
+      border-radius: 99px 0 0 99px;
+      padding: 0 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit
+    }
+
+    .search button {
+      width: 52px;
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-radius: 0 99px 99px 0;
+      font-size: 18px
+    }
+
+    .icons {
+      display: flex;
+      gap: 4px
+    }
+
+    .ib {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 20px;
+      display: grid;
+      place-items: center
+    }
+
+    .ib:hover {
+      background: var(--surface)
+    }
+
+    .badge {
+      position: absolute;
+      top: 2px;
+      right: 0;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 99px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      padding: 0 4px
+    }
+
+    .badge:empty {
+      display: none
+    }
+
+    nav.cats {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 8px 0 10px
+    }
+
+    nav.cats::-webkit-scrollbar {
+      display: none
+    }
+
+    .chip {
+      flex: none;
+      padding: 8px 16px;
+      border-radius: 99px;
+      background: var(--surface);
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .hero {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0
+    }
+
+    .flash {
+      background: var(--brand);
+      color: #fff;
+      border-radius: 22px;
+      padding: clamp(20px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 240px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .flash h1 {
+      margin: 0;
+      font-size: clamp(34px, 7vw, 72px);
+      line-height: .95;
+      letter-spacing: -.04em;
+      font-weight: 800;
+      max-width: 11ch
+    }
+
+    .flash p {
+      margin: 8px 0 0;
+      max-width: 36ch;
+      opacity: .95
+    }
+
+    .flash p.tag {
+      margin: 0 0 10px;
+      font: italic 400 clamp(15px, 2.4vw, 20px)/1 Georgia, "Times New Roman", serif;
+      color: var(--lemon);
+      opacity: 1
+    }
+
+    .timer {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .timer b {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-width: 48px;
+      text-align: center;
+      font-size: 22px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .timer span {
+      font-weight: 600;
+      margin-right: 4px
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--lemon);
+      color: var(--lemon-ink);
+      border-radius: 99px;
+      padding: 12px 24px;
+      font-weight: 800;
+      margin-top: 6px
+    }
+
+    .sideb {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .tile {
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-weight: 800;
+      font-size: 19px;
+      line-height: 1.1;
+      text-align: left
+    }
+
+    .tile small {
+      font-weight: 400;
+      display: block;
+      margin-top: 4px;
+      opacity: .85;
+      font-size: 13px
+    }
+
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 8px
+    }
+
+    .perks div {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 12px
+    }
+
+    .tools h2 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 28px);
+      letter-spacing: -.02em
+    }
+
+    .tools select {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0 10px;
+      font: inherit
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .card {
+      background: var(--bg);
+      border-radius: var(--r);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line)
+    }
+
+    .img {
+      position: relative;
+      aspect-ratio: 3/4;
+      display: grid;
+      place-items: center;
+      font-size: clamp(56px, 14vw, 96px)
+    }
+
+    .off {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      border-radius: 6px;
+      padding: 3px 7px
+    }
+
+    .wish {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .9);
+      color: #17141f;
+      font-size: 17px
+    }
+
+    .wish[aria-pressed="true"] {
+      color: var(--brand)
+    }
+
+    .info {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1
+    }
+
+    .name {
+      font-size: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .meta {
+      color: var(--mute);
+      font-size: 12px
+    }
+
+    .price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 6px;
+      margin-top: auto
+    }
+
+    .price b {
+      font-size: 18px;
+      color: var(--brand);
+      font-weight: 800
+    }
+
+    .price s {
+      color: var(--mute);
+      font-size: 13px
+    }
+
+    .add {
+      margin-top: 6px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 99px;
+      height: 40px;
+      font-weight: 700
+    }
+
+    .add:active {
+      transform: scale(.97)
+    }
+
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 48px 12px;
+      color: var(--mute)
+    }
+
+    footer {
+      margin-top: 40px;
+      background: var(--surface);
+      padding: 32px 0;
+      color: var(--mute);
+      font-size: 13px
+    }
+
+    .fcols {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px
+    }
+
+    footer h4 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 14px
+    }
+
+    footer a {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      padding: 3px 0
+    }
+
+    .bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 0px))
+    }
+
+    .bottom button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      gap: 1px;
+      padding: 4px 14px;
+      position: relative
+    }
+
+    .bottom i {
+      font-style: normal;
+      font-size: 20px
+    }
+
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 16, .55);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s
+    }
+
+    .scrim.on {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 100%);
+      background: var(--bg);
+      z-index: 50;
+      transform: translateX(100%);
+      transition: transform .25s;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    .drawer.on {
+      transform: none
+    }
+
+    .dh {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .dh h3 {
+      margin: 0;
+      font-size: 20px
+    }
+
+    .items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 16px
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .row .t {
+      width: 64px;
+      height: 80px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 32px
+    }
+
+    .qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      margin-top: 4px
+    }
+
+    .qty button {
+      width: 32px;
+      height: 32px;
+      font-size: 18px
+    }
+
+    .foot {
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--line)
+    }
+
+    .ship {
+      height: 8px;
+      border-radius: 9px;
+      background: var(--surface);
+      overflow: hidden;
+      margin: 6px 0 12px
+    }
+
+    .ship i {
+      display: block;
+      height: 100%;
+      background: var(--ok);
+      transition: width .3s
+    }
+
+    .tot {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 10px
+    }
+
+    .pay {
+      width: 100%;
+      height: 50px;
+      border-radius: 99px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 20px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 99px;
+      z-index: 60;
+      opacity: 0;
+      transition: .25s;
+      pointer-events: none;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .toast.on {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    @media(min-width:560px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .perks {
+        grid-template-columns: repeat(4, 1fr)
+      }
+
+      .fcols {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    @media(min-width:820px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px
+      }
+
+      .hero {
+        grid-template-columns: 2fr 1fr
+      }
+
+      .sideb {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr
+      }
+
+      .flash {
+        min-height: 340px
+      }
+    }
+
+    @media(min-width:1100px) {
+      .grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr))
+      }
+
+      .bottom {
+        display: none
+      }
+
+      body {
+        padding-bottom: 0
+      }
+
+      .toast {
+        bottom: 24px
+      }
+
+      .card:hover {
+        border-color: var(--ink)
+      }
+    }
+
+    @media(max-width:360px) {
+      .logo {
+        font-size: 15px
+      }
+
+      .ib {
+        width: 38px
+      }
+
+      .timer b {
+        min-width: 40px;
+        font-size: 18px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="promo">Free shipping over <span class="fs"></span> · Welcome offer: 15% off your first order with code
+    DIVINE15</div>
+  <header>
+    <div class="wrap">
+      <div class="bar">
+        <span class="brand"><span class="logo">Divine Luxe</span><small class="motto">Elegance in every
+            details</small></span>
+        <form class="search" role="search" onsubmit="return false"><input id="q" type="search"
+            placeholder="Search bags, heels, watches, perfumes…" aria-label="Search products"><button type="button"
+            aria-label="Search" onclick="render()">⌕</button></form>
+        <div class="icons"><button class="ib" id="themeBtn" aria-label="Toggle dark mode">◐</button><button class="ib"
+            aria-label="Open cart" onclick="openCart()">🛒<span class="badge" id="cb"></span></button></div>
+      </div>
+      <nav class="cats" id="cats" aria-label="Categories"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="flash" style="background:linear-gradient(135deg,#3b2012,#7a4a24 60%,#b8863b)">
+        <div>
+          <p class="tag">Elegance in every details</p>
+          <h1>Golden hour sale. Up to 70% off</h1>
+          <p>Signature pieces, new every day. Prices reset when the clock hits zero.</p>
+        </div>
+        <div>
+          <div class="timer" aria-live="off"><span>Ends in</span><b id="th">00</b>:<b id="tm">00</b>:<b id="ts">00</b>
+          </div>
+          <a class="cta" href="#shop" onclick="setCat('All')">Shop the sale</a>
+        </div>
+      </div>
+      <div class="sideb">
+        <button class="tile" style="background:#f3e3b3;color:#3a2412" onclick="setCat('Heels')">Statement
+          heels<small>From ₦43,500</small></button>
+        <button class="tile" style="background:#d9bfa3;color:#2e1a0e" onclick="setCat('Perfumes')">Signature
+          scents<small>Perfumes from ₦22,500</small></button>
+      </div>
+    </section>
+    <div class="perks">
+      <div>🚚 Free shipping over <span class="fs"></span></div>
+      <div>↩ 30-day easy returns</div>
+      <div>🔒 Secure checkout</div>
+      <div>⭐ 4.8 avg. rating</div>
+    </div>
+
+    <section id="shop" aria-label="Products">
+      <div class="tools">
+        <h2 id="title">All products</h2>
+        <select id="sort" aria-label="Sort products">
+          <option value="pop">Most popular</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="off">Biggest discount</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div>
+          <h4>Help</h4><a href="#">Track your order</a><a href="#">Returns & refunds</a><a href="#">Contact us</a>
+        </div>
+        <div>
+          <h4>Company</h4><a href="#">About Divine Luxe</a><a href="#">Careers</a><a href="#">Sustainability</a>
+        </div>
+        <div>
+          <h4>Shop</h4><a href="#">Bags</a><a href="#">Heels</a><a href="#">Perfumes</a>
+        </div>
+        <div>
+          <h4>Payments</h4><span>Card · Bank transfer · Wallets</span>
+        </div>
+      </div>
+      <p><em>Elegance in every details.</em> © 2026 Divine Luxe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom" aria-label="Mobile navigation">
+    <button onclick="scrollTo({top:0,behavior:'smooth'})"><i>⌂</i>Home</button>
+    <button onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})"><i>▦</i>Categories</button>
+    <button onclick="showWish()"><i>♡</i>Wishlist</button>
+    <button onclick="openCart()"><i>🛒</i>Cart<span class="badge" id="cb2" style="top:-2px;right:6px"></span></button>
+  </nav>
+
+  <div class="scrim" id="scrim" onclick="closeCart()"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="dh">
+      <h3>Your cart</h3><button class="ib" onclick="closeCart()" aria-label="Close cart">✕</button>
+    </div>
+    <div class="items" id="items"></div>
+    <div class="foot">
+      <div id="shipMsg" class="meta"></div>
+      <div class="ship"><i id="shipBar"></i></div>
+      <div class="tot"><span>Total</span><span id="total"></span></div>
+      <button class="pay" onclick="checkout()">Checkout</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // ---- SETTINGS: edit these for your brand ----
+    const CURRENCY = "₦", FREE_SHIP = 75000, RATE = 1500; // SEED prices are written in base units and multiplied by RATE to get naira
+    const CATS = ["All", "Bags", "Shoes", "Heels", "Watches", "Perfumes", "Home"];
+    const SEED = [ // [category, name, emoji, price, was, rating, sold, hue]
+      ["Bags", "Structured leather tote", "👜", 54.9, 129, 4.8, 6400, 10], ["Bags", "Mini crossbody chain bag", "👛", 32, 78, 4.7, 11200, 20],
+      ["Bags", "Quilted shoulder bag", "👜", 41, 99, 4.8, 8700, 5], ["Bags", "Everyday zip backpack", "🎒", 28.5, 65, 4.6, 5300, 15],
+      ["Shoes", "Chunky platform sneakers", "👟", 29, 65, 4.7, 18200, 25], ["Shoes", "Classic leather loafers", "👞", 36, 88, 4.7, 7600, 0],
+      ["Shoes", "Cushioned slide sandals", "🩴", 14.5, 32, 4.8, 14800, 12], ["Shoes", "Suede ankle boots", "👢", 44, 110, 4.6, 4900, 18],
+      ["Heels", "Pointed stiletto pumps", "👠", 39, 95, 4.8, 9800, 8], ["Heels", "Block-heel slingbacks", "👠", 34, 82, 4.7, 7200, 22],
+      ["Heels", "Strappy party sandals", "👡", 31, 74, 4.6, 6100, 14], ["Heels", "Pearl-trim kitten heels", "👠", 29, 68, 4.8, 5400, 3],
+      ["Watches", "Gold-tone link watch", "⌚", 38, 96, 4.8, 10300, 16], ["Watches", "Minimal leather strap watch", "⌚", 29, 72, 4.7, 8900, 9],
+      ["Watches", "Rose gold crystal watch", "⌚", 42, 105, 4.9, 6700, 24], ["Watches", "Classic mesh bracelet watch", "⌚", 33, 80, 4.6, 4200, 28],
+      ["Perfumes", "Amber oud eau de parfum 50ml", "🧴", 24, 60, 4.8, 13500, 6], ["Perfumes", "Vanilla musk body mist", "🌸", 14.9, 35, 4.7, 17600, 11],
+      ["Perfumes", "Rose & jasmine eau de parfum", "🌹", 27, 65, 4.8, 9100, 19], ["Perfumes", "Fragrance mini gift set (3)", "🎁", 22, 55, 4.9, 7800, 2],
+      ["Home", "Gold-trim scented candle", "🕯️", 12.9, 30, 4.8, 12100, 13], ["Home", "Ceramic bud vase set", "🏺", 15.5, 36, 4.7, 6100, 21],
+      ["Home", "Round gold wall mirror", "🪞", 36, 90, 4.8, 3900, 7], ["Home", "Velvet throw pillows (2)", "🛋️", 19, 44, 4.7, 5800, 17]
+    ];
+    const P = SEED.map((s, i) => ({ id: i, cat: s[0], name: s[1], emoji: s[2], price: Math.round(s[3] * RATE / 500) * 500, was: Math.round(s[4] * RATE / 500) * 500, rating: s[5], sold: s[6], hue: s[7], off: Math.round((1 - s[3] / s[4]) * 100) }));
+    // ---------------------------------------------
+    const $ = id => document.getElementById(id), money = n => CURRENCY + Math.round(n).toLocaleString("en-NG");
+    let cat = "All", cart = {}, wish = {}, wishOnly = false;
+    try { cart = JSON.parse(localStorage.getItem("kito-cart") || "{}"); wish = JSON.parse(localStorage.getItem("kito-wish") || "{}") } catch (e) { }
+    const save = () => { try { localStorage.setItem("kito-cart", JSON.stringify(cart)); localStorage.setItem("kito-wish", JSON.stringify(wish)) } catch (e) { } };
+    document.querySelectorAll(".fs").forEach(e => e.textContent = CURRENCY + FREE_SHIP.toLocaleString("en-NG"));
+    document.querySelectorAll(".from").forEach(e => e.textContent = CURRENCY);
+    document.querySelectorAll(".u").forEach(e => e.textContent = CURRENCY);
+
+    function renderCats() { $("cats").innerHTML = CATS.map(c => `<button class="chip" aria-pressed="${c === cat && !wishOnly}" onclick="setCat('${c}')">${c}</button>`).join("") }
+    function setCat(c) { cat = c; wishOnly = false; renderCats(); render(); $("shop").scrollIntoView({ behavior: "smooth" }) }
+    function showWish() { wishOnly = true; renderCats(); render(); $("shop").scrollIntoView({ behavior: "smooth" }) }
+    function render() {
+      const q = $("q").value.trim().toLowerCase(), s = $("sort").value;
+      let list = P.filter(p => (cat === "All" || p.cat === cat) && (!wishOnly || wish[p.id]) && (!q || (p.name + p.cat).toLowerCase().includes(q)));
+      list.sort((a, b) => s === "low" ? a.price - b.price : s === "high" ? b.price - a.price : s === "off" ? b.off - a.off : b.sold - a.sold);
+      $("title").textContent = wishOnly ? "Your wishlist" : (q ? `Results for “${q}”` : cat === "All" ? "All products" : cat);
+      $("grid").innerHTML = list.length ? list.map(p => `<article class="card">
+    <div class="img" style="background:hsl(${25 + p.hue % 30} 45% 89%)"><span aria-hidden="true">${p.emoji}</span><span class="off">-${p.off}%</span>
+    <button class="wish" aria-pressed="${!!wish[p.id]}" aria-label="Save to wishlist" onclick="toggleWish(${p.id})">${wish[p.id] ? "♥" : "♡"}</button></div>
+    <div class="info"><div class="name">${p.name}</div><div class="meta">★ ${p.rating} · ${p.sold.toLocaleString()} sold</div>
+    <div class="price"><b>${money(p.price)}</b><s>${money(p.was)}</s></div>
+    <button class="add" onclick="add(${p.id})">Add to cart</button></div></article>`).join("") :
+        `<div class="empty"><p><b>${wishOnly ? "No saved items yet" : "No matches found"}</b></p><p>${wishOnly ? "Tap the heart on any product to save it." : "Try a different word or pick another category."}</p></div>`;
+    }
+    function toggleWish(id) { wish[id] ? delete wish[id] : wish[id] = 1; save(); render() }
+    function add(id) { cart[id] = (cart[id] || 0) + 1; save(); drawCart(); toast("Added to cart") }
+    function qty(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; save(); drawCart() }
+    function drawCart() {
+      const ids = Object.keys(cart); let total = 0, n = 0;
+      $("items").innerHTML = ids.length ? ids.map(id => {
+        const p = P[id], q = cart[id]; total += p.price * q; n += q;
+        return `<div class="row"><div class="t" style="background:hsl(${25 + p.hue % 30} 45% 89%)">${p.emoji}</div>
+    <div><div class="name">${p.name}</div><b style="color:var(--brand)">${money(p.price)}</b><div class="qty"><button aria-label="Remove one" onclick="qty(${id},-1)">−</button><span>${q}</span><button aria-label="Add one" onclick="qty(${id},1)">+</button></div></div>
+    <button class="ib" aria-label="Remove item" onclick="qty(${id},-99)">🗑</button></div>`
+      }).join("") :
+        `<div class="empty"><p><b>Your cart is empty</b></p><p>Add something you love and it will show up here.</p></div>`;
+      $("total").textContent = money(total);
+      const left = FREE_SHIP - total;
+      $("shipMsg").textContent = !n ? "" : left > 0 ? `Add ${money(left)} more for free shipping` : "You’ve unlocked free shipping";
+      $("shipBar").style.width = Math.min(100, total / FREE_SHIP * 100) + "%";
+      [$("cb"), $("cb2")].forEach(b => b.textContent = n || "");
+    }
+    function openCart() { drawCart(); $("drawer").classList.add("on"); $("scrim").classList.add("on"); $("drawer").setAttribute("aria-hidden", "false") }
+    function closeCart() { $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); $("drawer").setAttribute("aria-hidden", "true") }
+    function checkout() { if (!Object.keys(cart).length) return toast("Your cart is empty"); toast("Connect a payment provider to go live") }
+    function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1800) }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart() });
+    $("q").addEventListener("input", render); $("sort").addEventListener("change", render);
+    $("themeBtn").onclick = () => { const d = document.documentElement, dark = d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches; d.dataset.theme = dark ? "light" : "dark" };
+    // Daily countdown to midnight
+    function tick() {
+      const n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); let s = Math.floor((e - n) / 1000);
+      $("th").textContent = String(Math.floor(s / 3600)).padStart(2, "0"); $("tm").textContent = String(Math.floor(s % 3600 / 60)).padStart(2, "0"); $("ts").textContent = String(s % 60).padStart(2, "0")
+    }
+    tick(); setInterval(tick, 1000); renderCats(); render(); drawCart();
+  </script>
+</body>
+
+</html>
